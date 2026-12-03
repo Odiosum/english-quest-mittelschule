@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="de-AT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#183c30">
+<meta name="description" content="Sechs kurze Englisch-Missionen für die 3. Klasse Mittelschule.">
+<title>English Quest</title>
+<style>
+:root {
+  color-scheme: light;
+  --paper: #f7f6ef;
+  --ink: #1d3028;
+  --muted: #4a5b51;
+  --forest: #183c30;
+  --lime: #ddf483;
+  --line: #d7ddcf;
+  --white: #fffefa;
+  --display: "Avenir Next", "Trebuchet MS", system-ui, sans-serif;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; color: var(--ink); background: var(--paper); }
+button, summary { cursor: pointer; }
+button { font: inherit; color: inherit; }
+button:focus-visible, a:focus-visible, summary:focus-visible, h1:focus-visible, h2:focus-visible {
+  outline: 3px solid #6f38bd;
+  outline-offset: 4px;
+}
+a { color: inherit; }
+.wrap { width: min(1120px, calc(100% - 64px)); margin-inline: auto; }
+header { border-bottom: 1px solid var(--line); }
+.top { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 73px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font: 800 1.15rem var(--display); letter-spacing: -.025em; }
+.logo, .badge { display: inline-grid; place-items: center; flex: none; }
+.logo { width: 36px; aspect-ratio: 1; background: var(--forest); border-radius: 11px; color: var(--lime); font-size: 1.38rem; }
+.score { display: flex; align-items: center; gap: 8px; padding: 8px 13px; border: 1px solid var(--line); border-radius: 999px; font-size: .9rem; font-weight: 750; white-space: nowrap; }
+.score span:first-child { color: #80600b; font-size: 1.12rem; }
+.hero {
+  position: relative; isolation: isolate; overflow: hidden; display: grid; align-items: center;
+  min-height: 310px; margin-top: 30px; padding: 36px 48px; color: var(--white);
+  background: var(--forest); border-radius: 24px;
+}
+.hero-content { position: relative; z-index: 1; }
+.hero .label { color: var(--lime); }
+.label { margin: 0; font-size: .78rem; font-weight: 850; letter-spacing: .095em; text-transform: uppercase; }
+h1, h2, h3 { font-family: var(--display); letter-spacing: -.045em; }
+.hero h1 { margin: 8px 0 15px; font-size: clamp(2.8rem, 7vw, 5.3rem); line-height: .96; }
+.hero h1 span { color: var(--lime); }
+.hero p:last-child { max-width: 39ch; margin: 0; color: #ebf0e2; line-height: 1.53; }
+.art { position: absolute; inset: 0 0 0 auto; width: 48%; overflow: hidden; pointer-events: none; }
+.art::before {
+  position: absolute; content: ""; inset: 0;
+  background-image: radial-gradient(circle, #72927d 1px, transparent 1.4px);
+  background-size: 20px 20px; opacity: .43; mask-image: linear-gradient(90deg, transparent, black 44%);
+}
+.orbit { position: absolute; left: 8%; top: 17%; width: 75%; height: 75%; border: 2px dashed #93b69a; border-radius: 50%; transform: rotate(-22deg); opacity: .75; }
+.sticker {
+  position: absolute; display: grid; place-items: center; top: 23%; left: 33%;
+  width: 39%; aspect-ratio: 1; border-radius: 35% 65% 58% 42% / 49% 45% 55% 51%;
+  transform: rotate(-14deg); background: var(--lime); box-shadow: 9px 10px #102e25;
+  color: var(--forest); font: 900 clamp(2rem, 7vw, 6rem)/1 var(--display);
+}
+.spark { position: absolute; color: #ffd0b5; font-size: clamp(1.7rem, 4vw, 3.3rem); line-height: 1; }
+.spark.one { top: 23%; right: 12%; }
+.spark.two { bottom: 17%; left: 16%; color: #dfcdf8; font-size: 1.75rem; }
+.spark.three { bottom: 12%; right: 17%; font-size: 1.2rem; }
+.section-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; column-gap: 16px; row-gap: 6px; margin: 30px 0 15px; }
+.section-head h2 { margin: 0; font-size: clamp(1.8rem, 4vw, 2.45rem); line-height: 1.08; }
+.section-head p { margin: 0; color: var(--muted); font-size: .95rem; }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.mission {
+  display: grid; grid-template-rows: auto auto 1fr auto; gap: 9px;
+  min-height: 190px; width: 100%; padding: 17px;
+  text-align: left; border: 1px solid var(--line); border-radius: 17px; background: var(--white);
+  box-shadow: 0 2px 0 #e3e7db;
+  transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+}
+.mission:hover { transform: translateY(-3px); border-color: #9baa95; box-shadow: 0 6px 0 #e3e7db; }
+.card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.badge { width: 46px; height: 46px; border-radius: 13px; font: 800 1.49rem/1 var(--display); background: var(--accent, #deedaf); }
+.card-stars { color: #775600; font-weight: 800; font-size: .9rem; }
+.mission .label { color: var(--muted); }
+.card-title { display: block; font: 850 1.32rem/1.12 var(--display); letter-spacing: -.035em; }
+.card-bottom { align-self: end; display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: .9rem; }
+.card-bottom span:first-child { color: var(--muted); }
+.card-action { font-weight: 800; color: var(--forest); white-space: nowrap; }
+footer { margin-top: 28px; padding: 18px 0 30px; border-top: 1px solid var(--line); color: var(--muted); font-size: .875rem; }
+footer p { margin-top: 8px; line-height: 1.65; }
+footer a { white-space: nowrap; }
+.quiz { max-width: 772px; margin: 26px auto 42px; }
+.text-button { border: 0; background: transparent; padding: 8px 0; min-height: 44px; font-weight: 750; color: var(--forest); text-decoration: underline; text-underline-offset: 4px; }
+.quest-heading { display: flex; gap: 12px; align-items: center; margin: 14px 0 20px; }
+.quest-heading h1 { margin: 3px 0 0; font-size: clamp(1.55rem, 5vw, 2.45rem); line-height: 1.06; }
+.progress-label { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 6px; color: var(--muted); font-size: .9rem; font-weight: 750; }
+progress { display: block; width: 100%; height: 10px; appearance: none; border: 0; border-radius: 10px; overflow: hidden; background: #e2e8da; color: #427857; }
+progress::-webkit-progress-bar { background: #e2e8da; }
+progress::-webkit-progress-value { background: #427857; }
+progress::-moz-progress-bar { background: #427857; }
+.paper {
+  margin-top: 14px; padding: clamp(18px, 4vw, 30px); border: 1px solid var(--line);
+  border-radius: 20px; background: var(--white); box-shadow: 0 3px 0 #e3e7db;
+}
+.paper h2 { margin: 8px 0 13px; font-size: clamp(1.4rem, 4.2vw, 2rem); line-height: 1.18; }
+.paper .instruction { margin: 0 0 13px; color: var(--muted); }
+.clue { margin: 0 0 17px; padding: 13px 15px; line-height: 1.55; border-left: 4px solid #5b8254; background: #eef4e8; border-radius: 0 10px 10px 0; }
+.answers { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+.answer, .tile {
+  border: 1px solid #b9c7b9; border-radius: 11px; min-height: 48px;
+  background: var(--white); padding: 10px 13px; text-align: left; font-weight: 680;
+}
+.answer:hover:not([aria-disabled="true"]), .tile:hover:not([aria-disabled="true"]) { border-color: #416749; background: #f0f5e9; }
+.answer.miss { background: #fff0e8; border-color: #975739; color: #682e18; }
+.answer.hit { background: #e8f4d8; border-color: #4d7846; color: #183c30; }
+[aria-disabled="true"] { cursor: default; }
+.sequence, .tiles { display: flex; flex-wrap: wrap; gap: 8px; }
+.sequence { min-height: 73px; align-items: center; margin-bottom: 10px; padding: 10px; border: 1px dashed #91a390; border-radius: 11px; background: #f3f6eb; }
+.sequence .tile { min-height: 42px; background: #e7efd9; }
+.tile:disabled { display: none; }
+.empty { color: var(--muted); font-size: .94rem; }
+.sentence { margin: 0; font-weight: 750; }
+.feedback { margin-top: 13px; line-height: 1.5; color: var(--muted); }
+.feedback:not(:empty) { padding: 10px 12px; background: #f2f5eb; border-radius: 10px; }
+.feedback[data-kind="miss"] { background: #fff1e8; color: #692f19; }
+.feedback[data-kind="hit"] { color: #1a512c; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin-top: 14px; }
+.action { border: 1px solid var(--forest); border-radius: 10px; background: var(--forest); color: white; min-height: 44px; padding: 8px 14px; font-weight: 780; }
+.action:hover { background: #25513f; }
+.action:disabled { color: #506357; background: #edf1e9; border-color: #d6dfd1; cursor: default; }
+.result-stars { margin: 0; color: #785800; font-size: 2.1rem; letter-spacing: .12em; }
+.bonus { margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--line); }
+.bonus h3 { margin: 0; font-size: 1.25rem; }
+.bonus summary { font-weight: 730; padding: 9px 0; text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 840px) {
+  .wrap { width: min(100% - 36px, 720px); }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hero { padding-inline: 32px; }
+}
+@media (max-width: 540px) {
+  .wrap { width: calc(100% - 28px); }
+  .top { min-height: 62px; }
+  .brand { white-space: nowrap; font-size: 1rem; }
+  .hero { min-height: 260px; margin-top: 15px; padding: 22px 18px; border-radius: 16px; }
+  .hero h1 { font-size: clamp(2.4rem, 11vw, 3.1rem); }
+  .hero p:last-child { max-width: 29ch; }
+  .art { width: 29%; opacity: .66; }
+  .sticker { top: 14%; left: 20%; width: 62%; font-size: clamp(1.2rem, 7vw, 2.1rem); }
+  .orbit { top: 4%; left: -9%; width: 130%; height: 42%; }
+  .spark.one { top: 6%; right: 8%; font-size: 1.2rem; }
+  .spark.two, .spark.three { display: none; }
+  .section-head { margin-top: 22px; }
+  .grid { grid-template-columns: 1fr; gap: 9px; }
+  .mission { min-height: 0; grid-template-columns: auto 1fr; grid-template-rows: auto auto auto; column-gap: 12px; row-gap: 5px; padding: 13px; }
+  .card-top { grid-row: span 3; align-self: start; flex-direction: column; }
+  .answers { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="top wrap">
+    <a class="brand" id="home-link" href="#" lang="en"><span class="logo" aria-hidden="true">✦</span> English Quest</a>
+    <div class="score"><span aria-hidden="true">★</span> <span id="score">0 Sterne</span></div>
+  </div>
+</header>
+<main class="wrap">
+  <div id="home">
+    <section class="hero" aria-labelledby="welcome">
+      <div class="hero-content">
+        <p class="label">Englisch · 3. Klasse Mittelschule</p>
+        <h1 id="welcome" lang="en">Ready for a<br><span>side quest?</span></h1>
+        <p>Schon fertig? Wähle eine Mission, löse die Rätsel und sammle Sterne. Du spielst in deinem Tempo.</p>
+      </div>
+      <div class="art" aria-hidden="true">
+        <div class="orbit"></div><div class="sticker">GO!</div>
+        <span class="spark one">✷</span><span class="spark two">✦</span><span class="spark three">✧</span>
+      </div>
+    </section>
+    <section aria-labelledby="missions-title">
+      <div class="section-head">
+        <h2 id="missions-title" tabindex="-1">Wähle deine Mission</h2>
+        <p>Ca. 3–6 Minuten pro Mission</p>
+      </div>
+      <div class="grid" id="mission-list"></div>
+      <noscript><p>Aktiviere JavaScript in deinem Browser, um die Missionen zu spielen.</p></noscript>
+    </section>
+    <footer><details>
+      <summary>Für Lehrkräfte</summary>
+      <p>Selbstständig spielbare Zusatzaufgaben für die 3. Klasse Mittelschule. Die selbst erstellten Aufgaben orientieren sich an ausgewählten Themen der österreichischen Ausgaben (LP 2023) von
+        <a href="https://www.helbling.com/at/de/product/more-1-lp-2023-students-book-371140000" lang="en">MORE! 1</a>,
+        <a href="https://www.helbling.com/at/de/product/more-2-lp-2023-students-book-371140021" lang="en">MORE! 2</a> und
+        <a href="https://www.helbling.com/at/de/product/english-step-by-step-3-lp-2023-students-book-371140293" lang="en">ENGLISH Step by Step 3</a> (Units 1–4).
+        Die Sterne werden, soweit der Browser es erlaubt, auf diesem Gerät gespeichert.</p>
+    </details></footer>
+  </div>
+  <section id="quiz" class="quiz" aria-label="Mission" hidden>
+    <button class="text-button" id="back" type="button">Alle Missionen</button>
+    <div class="quest-heading">
+      <span class="badge" id="quest-icon" aria-hidden="true"></span>
+      <div><p class="label" id="quest-source"></p><h1 lang="en" id="quest-title"></h1></div>
+    </div>
+    <div id="progress-area">
+      <div class="progress-label"><span id="progress-label"></span><span id="attempt-score"></span></div>
+      <progress id="progress" aria-labelledby="progress-label"></progress>
+    </div>
+    <div class="paper" id="activity"></div>
+  </section>
+</main>
+<script>
+"use strict";
+
+const pick = (prompt, answer, distractors, explanation, clue = "") => ({
+  type: "pick", prompt, answer, options: [answer, ...distractors], explanation, clue
+});
+const order = (prompt, sentence, explanation, clue = "") => ({
+  type: "order", prompt, answer: sentence, options: sentence.split(" "), explanation, clue
+});
+
+const missions = [
+  {
+    id: "town", source: "Step by Step 3 · Unit 1", icon: "🧭", color: "#e5dcff",
+    title: "Town Detectives", topic: "Wohnort & Wochenende",
+    bonus: ["Write two lines about where you live and one line about last weekend.", "I live in a small town. There’s a park near my home. Last weekend I played basketball in the park."],
+    questions: [
+      pick("Where can you borrow a book?", "At the library.", ["At the bakery.", "At the swimming pool."], "In einer library kannst du Bücher ausleihen."),
+      pick("A small town in the countryside is a …", "village", ["bridge", "forest"], "Village bedeutet Dorf. Bridge ist eine Brücke, forest ein Wald."),
+      pick("My aunt’s daughter is my …", "cousin", ["sister", "grandmother"], "Cousin ist das englische Wort für Cousin und Cousine."),
+      pick("These days, Noah usually ___ to school by bike.", "goes", ["go", "went"], "Hier geht es um eine Gewohnheit in der Gegenwart. Bei he, she oder it bekommt go im present simple ein -es."),
+      order("Build a question about yesterday.", "Did you visit the park yesterday?", "Eine Frage im past simple beginnt hier mit Did. Danach folgen you und die Grundform visit."),
+      pick("Why did Ella go to the bakery?", "To buy bread.", ["To wait for her cousin.", "To find a new book."], "Der Grund steht direkt nach went to the bakery: to buy bread.", "On Saturday, Ella went to the bakery to buy bread. Then she met her cousin at the bus stop. They went to the library together."),
+      pick("Last weekend we ___ a picnic by the river.", "had", ["have", "has"], "Last weekend zeigt Vergangenheit. Die past-simple-Form von have ist had."),
+      order("Tell your friend where you live.", "I live near the river.", "Bei einer Ortsangabe steht near vor dem Ort: near the river.")
+    ]
+  },
+  {
+    id: "food", source: "Step by Step 3 · Unit 2", icon: "🥪", color: "#ffdfb8",
+    title: "Snack Lab", topic: "Essen & Vergleiche",
+    bonus: ["Invent a sandwich. Write an advert with two ingredients and one comparison.", "Try the Crunch Monster! It has carrots and cheese. It’s crunchier than my usual sandwich."],
+    questions: [
+      pick("Which word describes how a lemon usually tastes?", "sour", ["crunchy", "salty"], "Sour bedeutet sauer. Crunchy bedeutet knusprig und salty heißt salzig."),
+      pick("Which one is a vegetable?", "a cucumber", ["a peach", "a pear"], "Eine cucumber ist eine Gurke. Peach und pear sind Pfirsich und Birne."),
+      pick("This wrap is ___ than that sandwich.", "cheaper", ["the cheapest", "cheap"], "Bei diesem Vergleich steht der Komparativ cheaper vor than."),
+      order("Build a sentence about the best soup at a café.", "This is the best soup here.", "Der Superlativ von good ist best. Davor steht hier the."),
+      pick("What do you add last?", "Yoghurt.", ["Banana.", "Oats."], "Finally kündigt den letzten Schritt an.", "First, put two spoons of oats into a bowl. Then slice a banana and put it on top. Finally, add some yoghurt."),
+      pick("Which snack has only fruit and a spice in its list?", "The apple cup.", ["The trail mix.", "The nut bar."], "Apples sind Obst und cinnamon ist das Gewürz Zimt.", "Apple cup: apples and cinnamon. Trail mix: raisins and peanuts. Nut bar: almonds and honey."),
+      pick("The tomato pasta is ___ expensive dish on the menu.", "the most", ["more", "the more"], "Bei einem langen Adjektiv wie expensive bildest du den Superlativ mit the most."),
+      order("Compare mangoes and lemons.", "Mangoes are sweeter than lemons.", "Sweet wird beim Vergleich zu sweeter. Mit than nennst du, womit du vergleichst.")
+    ]
+  },
+  {
+    id: "sport", source: "Step by Step 3 · Unit 3", icon: "🏀", color: "#e4f0a8",
+    title: "Game On!", topic: "Sport & Present Perfect",
+    bonus: ["Write a three-line report about a real or invented sports day. Add a headline.", "Tigers win the relay! The race took place on Friday. The Tigers won by two seconds. Our class has already started training for next year."],
+    questions: [
+      pick("Which verb goes with basketball?", "play", ["do", "go"], "Du sagst play basketball. Bei swimming passt go, bei gymnastics passt do."),
+      pick("What do swimmers usually wear to see underwater?", "goggles", ["trainers", "gloves"], "Goggles sind hier eine Schwimmbrille. Trainers sind Sportschuhe, gloves sind Handschuhe."),
+      order("Ask about an experience using ever.", "Have you ever tried climbing?", "Bei dieser Frage steht Have am Anfang. Dann kommen you, ever und das past participle tried."),
+      pick("I have never ___ a medal.", "won", ["win", "winning"], "Nach have brauchst du hier das past participle: win – won – won."),
+      pick("The team hasn’t finished the race ___.", "yet", ["already", "ever"], "Yet steht bei solchen Verneinungen am Satzende und bedeutet hier noch nicht."),
+      pick("What has Sam already done?", "He’s put on his trainers.", ["He’s started the race.", "He’s found his water bottle."], "Has already put on verrät, was Sam bereits getan hat.", "The race starts in five minutes. Sam has already put on his trainers, but he hasn’t found his water bottle yet."),
+      pick("Mia has ___ scored, and the crowd is still cheering.", "just", ["yet", "ever"], "Just bedeutet hier gerade eben."),
+      order("Tell the coach the result using already.", "We have already won two matches.", "Already steht hier zwischen have und won. Im Englischen ist matches der Plural von match.")
+    ]
+  },
+  {
+    id: "rules", source: "Step by Step 3 · Unit 4", icon: "⛺", color: "#dcebf9",
+    title: "Camp Rules", topic: "Regeln & Entschuldigungen",
+    bonus: ["Imagine you forgot to return a torch at camp. Write a short apology with a reason and a plan.", "Hi Max, I’m sorry I didn’t return the torch. I left it in my tent. I’ll bring it back after breakfast."],
+    questions: [
+      pick("You can’t see in the dark. What can help?", "a torch", ["a sleeping bag", "a water bottle"], "Torch ist hier das britische Wort für Taschenlampe."),
+      pick("Which rule means you can’t swim here?", "You aren’t allowed to swim here.", ["You are allowed to swim here.", "You were able to swim here."], "Aren’t allowed to bedeutet, dass es nicht erlaubt ist."),
+      order("Ask about permission.", "Are we allowed to use our phones?", "Die Frage beginnt mit Are we. Danach kommen allowed to und das Verb use."),
+      pick("Where are campers allowed to eat?", "In the dining hall.", ["In their tents.", "By the lake."], "Only bedeutet nur. Zum Essen ist hier nur der Speisesaal erlaubt.", "Camp notice: You can walk by the lake, but you aren’t allowed to swim. You can only eat in the dining hall. Keep food out of the tents."),
+      pick("Our tent was wet, but we ___ dry it in the sun.", "were able to", ["was able to", "are able to"], "Die Handlung liegt in der Vergangenheit. Zu we passt were, und were able to bedeutet hier, dass es uns gelang."),
+      pick("Leo ___ open the window, so he asked for help.", "couldn’t", ["can’t", "wasn’t allowed"], "Couldn’t passt zur Vergangenheit, und danach steht das Verb open direkt."),
+      pick("You woke up another camper. What could you write to apologise?", "I’m sorry I made so much noise.", ["Thanks for making so much noise.", "You’re allowed to make noise."], "Mit I’m sorry kannst du dich entschuldigen. Danach nennst du hier den Grund."),
+      order("Tell your friend what happened at the river.", "We couldn’t cross the river.", "Couldn’t bedeutet hier konnten nicht. Danach folgt die Grundform cross.")
+    ]
+  },
+  {
+    id: "more1", source: "Wiederholung · MORE! 1", icon: "🎒", color: "#ffe0e4",
+    title: "Backpack Blitz", topic: "Schule & Alltag",
+    bonus: ["Invent a tiny robot that goes to school. Write three sentences about its school day.", "My robot goes to school at eight. It has a blue schoolbag. It can draw cats, but it can’t write its name."],
+    questions: [
+      pick("What can you use to erase a pencil mark?", "a rubber", ["a ruler", "a pencil case"], "Rubber ist hier das britische Wort für Radiergummi."),
+      pick("My friends ___ from Austria.", "are", ["is", "am"], "My friends sind mehrere Personen. Im present simple passt are."),
+      pick("The pen is hidden below the desk. Where is it?", "Under the desk.", ["On the desk.", "Next to the desk."], "Under bedeutet unter. On bedeutet auf und next to bedeutet neben."),
+      order("Build a sentence about Max’s breakfast.", "Max has breakfast at seven.", "Bei Max passt has. Für eine Uhrzeit verwendest du at."),
+      pick("There ___ two posters on the wall.", "are", ["is", "am"], "Bei zwei Postern verwendest du there are."),
+      pick("What can the little dragon do?", "It can fly.", ["It can swim.", "It can ride a bike."], "Can fly bedeutet, dass der Drache fliegen kann. Can’t swim bedeutet, dass er nicht schwimmen kann.", "My dragon can fly, but it can’t swim or ride a bike. It loves sitting in my schoolbag."),
+      pick("Look! What ___ the cats doing now?", "are", ["do", "is"], "What are … doing? fragt nach dem, was gerade passiert. Cats steht im Plural."),
+      pick("Lena ___ got a big dog.", "has", ["have", "is"], "Bei Lena passt has got. Das bedeutet hat."),
+      order("Make a question about a hobby.", "Do you play football after school?", "Mit Do you …? fragst du hier nach etwas, das jemand regelmäßig tut.")
+    ]
+  },
+  {
+    id: "more2", source: "Wiederholung · MORE! 2", icon: "🗺️", color: "#d9eee2",
+    title: "The Mixed-Up Map", topic: "Weg, Tiere & Pläne",
+    bonus: ["Write two directions from an imaginary school to a place nearby. Add one plan for Saturday.", "Go straight on. Turn right at the bakery. On Saturday, I’m going to meet a friend at the pool."],
+    questions: [
+      pick("Go straight on. Then take the first street on the right. What do you do?", "Turn right.", ["Turn left.", "Go back."], "Right bedeutet hier rechts, left dagegen links."),
+      pick("Where is the café?", "Between the library and the cinema.", ["Behind the cinema.", "Inside the library."], "Between … and … heißt zwischen … und …", "From left to right, the buildings on the map are the library, the café and the cinema."),
+      pick("A cheetah is ___ than a tortoise.", "faster", ["fastest", "as fast"], "Für den Vergleich mit than passt die Komparativform faster."),
+      order("Ask about a visit yesterday.", "Did you visit the zoo yesterday?", "Nach Did verwendest du die Grundform visit."),
+      pick("These trainers are too small. Can I try the blue ___?", "ones", ["one", "it"], "Ones ersetzt hier das Nomen trainers im Plural."),
+      pick("There isn’t ___ juice in the bottle.", "any", ["some", "many"], "In einer Verneinung mit isn’t passt hier any."),
+      pick("You have a bad headache. Which sentence gives advice?", "You should tell an adult.", ["You might tell an adult.", "You told an adult."], "Mit should gibst du einen Rat. Might drückt eine Möglichkeit aus."),
+      pick("We don’t know yet. We ___ go skating on Sunday.", "might", ["went", "are"], "Might drückt aus, dass ihr vielleicht eislaufen geht."),
+      pick("Callum is taking his first surfing lesson next week. He has never ___ before.", "surfed", ["surf", "surfing"], "Im present perfect steht nach has das past participle, hier surfed."),
+      order("Tell your friend a plan for tomorrow.", "I am going to visit Gran.", "Für einen Plan kannst du am going to und die Grundform visit verwenden.")
+    ]
+  }
+];
+
+const byId = (id) => document.getElementById(id);
+const activity = byId("activity");
+const storageKey = "english-quest-best-v1";
+let best = {};
+try {
+  const saved = JSON.parse(localStorage.getItem(storageKey));
+  for (const { id } of missions) {
+    if ([1, 2, 3].includes(saved?.[id])) best[id] = saved[id];
+  }
+} catch {
+  // The game also works when storage is disabled.
+}
+
+let mission;
+let index;
+let firstTry;
+let questionState;
+
+function node(tag, className, content, lang) {
+  const element = document.createElement(tag);
+  if (className) element.className = className;
+  if (content !== undefined) element.textContent = content;
+  if (lang) element.lang = lang;
+  return element;
+}
+
+function button(label, className, handle, lang) {
+  const element = node("button", className, label, lang);
+  element.type = "button";
+  element.addEventListener("click", handle);
+  return element;
+}
+
+function shuffled(items) {
+  const copy = [...items];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function starsLabel(stars) {
+  return stars + (stars === 1 ? " Stern" : " Sterne");
+}
+
+function updateScore() {
+  const stars = Object.values(best).reduce((total, rank) => total + rank, 0);
+  byId("score").textContent = starsLabel(stars);
+}
+
+function renderMap() {
+  updateScore();
+  byId("mission-list").replaceChildren(...missions.map((entry) => {
+    const stars = best[entry.id] || 0;
+    const card = button("", "mission", () => start(entry));
+    card.id = "mission-" + entry.id;
+    card.style.setProperty("--accent", entry.color);
+    const top = node("span", "card-top");
+    const badge = node("span", "badge", entry.icon);
+    badge.setAttribute("aria-hidden", "true");
+    top.append(badge);
+    if (stars) {
+      const rank = node("span", "card-stars", "★ " + stars + "/3");
+      rank.setAttribute("aria-label", starsLabel(stars) + " von 3");
+      top.append(rank);
+    }
+    const bottom = node("span", "card-bottom");
+    bottom.append(node("span", "", entry.topic), node("span", "card-action", stars ? "Nochmal" : "Spielen"));
+    card.append(top, node("span", "label", entry.source), node("span", "card-title", entry.title, "en"), bottom);
+    return card;
+  }));
+}
+
+function goHome() {
+  const previous = mission;
+  mission = undefined;
+  byId("quiz").hidden = true;
+  byId("home").hidden = false;
+  renderMap();
+  (previous ? byId("mission-" + previous.id) : byId("missions-title")).focus({ preventScroll: true });
+  if (previous) byId("mission-" + previous.id).scrollIntoView({ block: "nearest" });
+  else window.scrollTo(0, 0);
+}
+
+function start(entry) {
+  mission = entry;
+  index = 0;
+  firstTry = 0;
+  byId("home").hidden = true;
+  byId("quiz").hidden = false;
+  byId("quest-icon").textContent = entry.icon;
+  byId("quest-icon").style.setProperty("--accent", entry.color);
+  byId("quest-title").textContent = entry.title;
+  byId("quest-source").textContent = entry.source;
+  byId("progress-area").hidden = false;
+  renderQuestion();
+}
+
+function focusHeading(heading) {
+  heading.tabIndex = -1;
+  heading.focus({ preventScroll: true });
+  window.scrollTo(0, 0);
+}
+
+function renderQuestion() {
+  const question = mission.questions[index];
+  const ordered = question.type === "order";
+  const progress = byId("progress");
+  progress.max = mission.questions.length;
+  progress.value = index;
+  byId("progress-label").textContent = "Aufgabe " + (index + 1) + " von " + progress.max;
+  byId("attempt-score").textContent = firstTry + " im ersten Versuch";
+  activity.replaceChildren(node("p", "label", question.clue ? "Leserätsel" : ordered ? "Satzpuzzle" : "Quiz"));
+  const heading = node("h2", "", question.prompt, "en");
+  activity.append(heading);
+  if (question.clue) activity.append(node("p", "clue", question.clue, "en"));
+  const feedback = node("div", "feedback");
+  feedback.setAttribute("role", "status");
+  const actions = node("div", "actions");
+  const next = button(index === progress.max - 1 ? "Ergebnis" : "Weiter", "action", () => {
+    if (!questionState.solved) return;
+    index++;
+    if (index === mission.questions.length) finish();
+    else renderQuestion();
+  });
+  next.hidden = true;
+  const reveal = button("Lösung zeigen", "text-button", () => solve(false));
+  reveal.hidden = true;
+  const optionPanel = node("div", ordered ? "" : "answers");
+  questionState = { solved: false, hadMistake: false };
+
+  function miss() {
+    questionState.hadMistake = true;
+    feedback.dataset.kind = "miss";
+    feedback.textContent = ordered ? "Die Reihenfolge passt noch nicht. Tippe auf einen Baustein oben, um ihn herauszunehmen." : "Probier’s noch einmal.";
+    reveal.hidden = false;
+  }
+
+  function solve(correct) {
+    if (questionState.solved) return;
+    questionState.solved = true;
+    if (correct && !questionState.hadMistake) firstTry++;
+    byId("attempt-score").textContent = firstTry + " im ersten Versuch";
+    progress.value = index + 1;
+    feedback.dataset.kind = "hit";
+    const solution = node("strong", "", question.answer, "en");
+    feedback.replaceChildren(document.createTextNode(correct ? "Richtig! " : "Lösung: "), solution, document.createTextNode(" — " + question.explanation));
+    if (ordered) {
+      optionPanel.replaceChildren(node("p", "sentence", question.answer, "en"));
+    } else {
+      for (const option of optionPanel.children) {
+        option.setAttribute("aria-disabled", "true");
+        if (option.textContent === question.answer) option.classList.add("hit");
+      }
+    }
+    check.hidden = true;
+    reveal.hidden = true;
+    next.hidden = false;
+    next.focus();
+  }
+
+  const check = button("Satz prüfen", "action", () => {
+    const attempt = slots.map((slot) => words[slot]).join(" ");
+    if (attempt === question.answer) solve(true);
+    else miss();
+  });
+  const slots = [];
+  const words = shuffled(question.options);
+  if (ordered) {
+    if (words.join(" ") === question.answer) words.push(words.shift());
+    activity.append(node("p", "instruction", "Tippe die Wörter in der richtigen Reihenfolge an. Zum Ändern kannst du sie oben wieder antippen."));
+    const sequence = node("div", "sequence");
+    sequence.setAttribute("role", "group");
+    sequence.setAttribute("aria-label", "Dein Satz");
+    const tiles = node("div", "tiles");
+    tiles.setAttribute("role", "group");
+    tiles.setAttribute("aria-label", "Verfügbare Wörter");
+    const available = words.map((word, position) => button(word, "tile", () => {
+      slots.push(position);
+      drawSentence();
+      const nextTile = available.find((tile, i) => i > position && !tile.disabled) || available.find((tile) => !tile.disabled);
+      (nextTile || check).focus();
+    }, "en"));
+
+    function drawSentence() {
+      const placed = slots.map((position, slot) => button(words[position], "tile", () => {
+        slots.splice(slot, 1);
+        drawSentence();
+        available[position].focus();
+      }, "en"));
+      sequence.replaceChildren(...(placed.length ? placed : [node("span", "empty", "Dein Satz erscheint hier")]));
+      available.forEach((tile, position) => { tile.disabled = slots.includes(position); });
+      check.disabled = slots.length !== words.length;
+    }
+
+    tiles.append(...available);
+    optionPanel.append(sequence, tiles);
+    drawSentence();
+  } else {
+    check.hidden = true;
+    for (const word of words) {
+      const option = button(word, "answer", () => {
+        if (option.getAttribute("aria-disabled") === "true") return;
+        if (word === question.answer) solve(true);
+        else {
+          option.classList.add("miss");
+          option.setAttribute("aria-disabled", "true");
+          miss();
+        }
+      }, "en");
+      optionPanel.append(option);
+    }
+  }
+  actions.append(check, next, reveal);
+  activity.append(optionPanel, feedback, actions);
+  focusHeading(heading);
+}
+
+function finish() {
+  const count = mission.questions.length;
+  const ratio = firstTry / count;
+  const stars = ratio >= .85 ? 3 : ratio >= .55 ? 2 : 1;
+  if (stars > (best[mission.id] || 0)) {
+    best[mission.id] = stars;
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(best));
+    } catch {
+      // The result is retained in memory until the tab is closed.
+    }
+  }
+  updateScore();
+  byId("progress-area").hidden = true;
+  const heading = node("h2", "", "Mission geschafft!");
+  const rating = node("p", "result-stars", "★".repeat(stars) + "☆".repeat(3 - stars));
+  rating.setAttribute("aria-hidden", "true");
+  const description = node("p", "", starsLabel(stars) + " · " + firstTry + " von " + count + " im ersten Versuch.");
+  const actions = node("div", "actions");
+  actions.append(button("Andere Mission wählen", "action", goHome), button("Nochmal spielen", "text-button", () => start(mission)));
+  const bonus = node("section", "bonus");
+  const example = node("details");
+  example.append(node("summary", "", "Beispiel ansehen"), node("p", "", mission.bonus[1], "en"));
+  bonus.append(node("h3", "", "Bonus fürs Heft"), node("p", "", mission.bonus[0], "en"), example);
+  activity.replaceChildren(heading, rating, description, actions, bonus);
+  focusHeading(heading);
+}
+
+byId("home-link").addEventListener("click", (event) => {
+  event.preventDefault();
+  goHome();
+});
+byId("back").addEventListener("click", goHome);
+renderMap();
+</script>
+</body>
+</html>
